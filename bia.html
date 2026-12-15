@@ -8,36 +8,39 @@
 <style>
 :root{color-scheme:light;--ink:#271b30;--muted:#635468;--canvas:#fbf6f8;--card:#fff;--line:#e7dbe4;--berry:#9d2555;--rose:#fae5ed;--lilac:#f0e7fa;--leaf:#e5f3ec;--gold:#f8efdf}
 *,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.5 "Manrope",system-ui,sans-serif}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7853a2;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.15}h1{font-size:clamp(1.9rem,5vw,2.7rem)}h2{font-size:1.45rem}h3{font-size:1rem}small,.sub{color:var(--muted);font-size:.89rem}.shell{max-width:62rem;margin:auto;padding-inline:clamp(.95rem,4vw,2rem)}.top{background:#271b30;color:white}.top-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:.9rem}.brand{display:flex;gap:.7rem;align-items:center;text-decoration:none;font-weight:800;letter-spacing:.08em}.logo{display:grid;place-items:center;border-radius:50%;width:2.2rem;height:2.2rem;background:#eacae0;color:var(--ink);font:700 1.1rem Georgia}.back{font-size:.89rem;color:#f2ddec}.demo{padding:.72rem 0;background:#f4e9f2;color:#583653;font-size:.9rem}.demo strong{margin-right:.4rem}.layout{padding-block:1.1rem 6.4rem}.view{display:grid;gap:1rem}.hero{padding:clamp(1.15rem,4vw,2rem);border-radius:1.25rem;background:#84234f;color:white;display:flex;align-items:center;justify-content:space-between;gap:1rem}.hero p{color:#ffe8f1;margin-top:.42rem}.points{border:1px solid #f2b8cd;border-radius:99px;padding:.3rem .7rem;white-space:nowrap;font-size:.85rem}.card{padding:clamp(1rem,3.5vw,1.4rem);border-radius:1.12rem;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 5px #2b163009}.card>*+*,.field>*+*{margin-top:.72rem}.card-title{display:flex;align-items:center;gap:.62rem}.mark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.82rem;background:var(--rose);color:#7d1f4a;font-size:1.12rem;font-weight:800}.grid{display:grid;gap:1rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}.stat{text-align:center;padding:.7rem .28rem;background:white;border:1px solid var(--line);border-radius:.8rem}.stat strong{display:block;color:var(--berry);font-size:1.35rem}.stat span{font-size:.78rem;color:var(--muted)}.options,.actions{display:flex;flex-wrap:wrap;gap:.5rem}.chip,.btn{border:1px solid var(--line);border-radius:.7rem;background:white;color:var(--ink);padding:.53rem .8rem;min-height:2.75rem}.chip[aria-pressed=true]{color:#71153f;background:var(--rose);border-color:#bd638c;font-weight:750}.btn{font-weight:700}.primary{background:var(--berry);color:white;border-color:var(--berry)}.btn:disabled{opacity:.52;cursor:default}.wide{width:100%}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tile{min-height:4.2rem;text-align:left;border:1px solid var(--line);border-radius:.8rem;padding:.68rem;background:var(--rose);color:var(--ink);font-weight:750}.tile span{display:block;font-size:.8rem;font-weight:450;color:#524357}.tile:nth-child(2),.tile:nth-child(5){background:var(--lilac)}.tile:nth-child(3){background:var(--gold)}.tile:nth-child(4),.tile:nth-child(6){background:var(--leaf)}.pause{background:var(--lilac);border-color:#e3d5ed}.pause .mark{background:#e0cef2;color:#562c78}.clock{color:var(--berry);font-size:clamp(2.7rem,12vw,4.1rem);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}.score{font-size:2.5rem;color:#245d48;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--berry);min-height:2rem}.range-labels{display:flex;justify-content:space-between;gap:.5rem}.checkrow{display:flex;gap:.58rem;align-items:center;min-height:2.4rem}.checkrow input{inline-size:1.2rem;block-size:1.2rem;flex:none;accent-color:var(--berry)}select{display:block;width:100%;padding:.58rem .68rem;border:1px solid #c9b5c5;border-radius:.65rem;background:white;color:var(--ink)}.records{list-style:none;padding:0;margin-bottom:0;display:grid;gap:.55rem}.records li{border-top:1px solid var(--line);padding:.54rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}.nav{position:fixed;bottom:0;left:0;right:0;z-index:2;background:white;border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom);box-shadow:0 -2px 14px #2b16300b}.nav .shell{display:flex;gap:.15rem;justify-content:space-between;padding-block:.3rem}.nav a{flex:1;min-height:3.2rem;text-align:center;display:grid;place-content:center;text-decoration:none;border-radius:.55rem;color:#615068;font-size:.76rem}.nav a b{font-size:1.1rem;line-height:1.3}.nav a[aria-current=page]{background:var(--rose);color:#781b46;font-weight:750}.toast{position:fixed;left:50%;bottom:calc(4.1rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:#271b30;color:white;border-radius:.65rem;padding:.7rem 1rem;max-width:90%;width:max-content;pointer-events:none}.toast:empty{display:none}dialog{width:min(29rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:1.2rem;padding:1.4rem;background:white;color:var(--ink)}dialog::backdrop{background:#29192ea0}dialog>*+*{margin-top:.85rem}.dialog-actions{display:flex;flex-wrap:wrap;gap:.5rem}.skip{position:absolute;left:.6rem;top:.6rem;transform:translateY(-150%);background:white;color:var(--ink);padding:.5rem;z-index:8}.skip:focus{transform:none}[hidden]{display:none!important}@media(min-width:46rem){.grid.two{grid-template-columns:1fr 1fr;align-items:start}.nav .shell{max-width:43rem}.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:24rem){.nav a{font-size:.69rem}.hero{gap:.5rem}.points{padding:.2rem .4rem}}
+:root{--ink:#2c2427;--muted:#705e62;--canvas:#fdfafa;--card:#fff;--line:#efdfdf;--berry:#d6205a;--rose:#fff0f3;--lilac:#f0e7ff;--leaf:#e6faef;--gold:#fff3dc;--action:linear-gradient(130deg,#df255c,#f27913);--shadow:0 2px 5px #40292d1a}
+body{font-family:system-ui,sans-serif}.shell{max-width:30rem;padding-inline:1rem}.top{position:sticky;z-index:6;top:0;background:#fdf9f9;color:var(--ink);border-bottom:1px solid #f1e9e9}.top-row{display:grid;grid-template-columns:2.6rem 1fr 2.6rem;gap:.48rem;padding-block:.35rem;min-height:3.2rem}.top-title{font-weight:800}.top-control{min-width:42px;min-height:42px;border:0;background:transparent;color:var(--ink);font-size:1.25rem;position:relative}.alert-count{position:absolute;inset:.07rem .05rem auto auto;background:#df1741;color:#fff;border-radius:50%;width:1.05rem;height:1.05rem;display:grid;place-items:center;font-size:.65rem}.demo{background:#fdfafa;color:#795d65;font-size:.75rem;padding:.35rem 0}.layout{padding-block:.4rem 6rem}.view{gap:1rem}.view>h1{display:none}.hero{background:var(--action);border-radius:1.35rem;padding:1.2rem 1rem;min-height:6rem;color:#fff;box-shadow:var(--shadow)}.hero h1{font:750 1.35rem system-ui}.hero p{margin:0 0 .2rem;color:white;font-size:.88rem}.hello{display:flex;align-items:center;gap:.7rem}.avatar{width:2.65rem;height:2.65rem;display:grid;place-items:center;border-radius:50%;border:2px solid #fff8;background:#423136;color:#fff;font-weight:750}.points{border:0;background:#ffffff39;font-size:.77rem;font-weight:750}
+.card{padding:1rem;border-radius:1.1rem;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}.card>*+*,.field>*+*{margin-top:.53rem}.card h2{font:750 .98rem/1.3 system-ui}.card h3,.field h3{font-size:.82rem}.sub,small{font-size:.76rem}.card-title{gap:.55rem}.mark{width:2.2rem;height:2.2rem;border-radius:.65rem;font-size:.96rem}.checkin{background:linear-gradient(135deg,#fff0f3,#fff8eb);border:1px solid #ef9eb6;padding:1.1rem 1rem 1.25rem}.checkin .mark,.pause .mark{background:var(--action);color:#fff}.checkin .options{gap:.33rem}.mood-chip{display:grid;justify-items:center;gap:.05rem;min-width:2.6rem;border-radius:1.05rem;padding:.25rem .35rem;background:#fff9;border-color:transparent;font-size:.71rem;line-height:1.1}.mood-chip span{font-size:1.25rem}.mood-chip[aria-pressed=true]{border-color:#d6205a;background:white}.anxiety-chip{border:1px solid transparent;border-radius:999px;min-height:2.15rem;padding:.3rem .65rem;font-size:.77rem}.anxiety-chip:nth-child(1){background:#d7fbe5;color:#125540}.anxiety-chip:nth-child(2){background:#eafaad;color:#475314}.anxiety-chip:nth-child(3){background:#fff3af;color:#665000}.anxiety-chip:nth-child(4){background:#ffe8c8;color:#744118}.anxiety-chip:nth-child(5){background:#ffdfe3;color:#86273d}.anxiety-chip[aria-pressed=true]{border-color:currentColor}.row-actions{display:flex;gap:.45rem;align-items:center}.row-actions .primary{flex:1}.text-btn{border:0;background:transparent;color:#794457;font-size:.78rem;min-height:2.75rem;padding:.4rem}.primary{background:var(--action);border:0;border-radius:.85rem;font-size:.87rem}.btn{min-height:2.75rem}.essential{padding:1rem}.essential .checkrow{border:1px dashed #ddc7cc;border-radius:.85rem;padding:.35rem .5rem;font-size:.82rem;min-height:2.7rem}.essential #daily-tasks{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.pause{background:#f0e9fe;border-color:#ddcaff;box-shadow:none}.pause .mark{background:linear-gradient(135deg,#a96efa,#883fe3)}.pause h2{color:#562390}.stats{gap:.6rem}.stat{box-shadow:var(--shadow);padding:.75rem .24rem}.stat:nth-child(2) strong{color:#b75100}.stat:nth-child(3) strong{color:#8938cc}.stat span{display:block;font-size:.72rem}.shortcut{padding:0;border:0;box-shadow:none;background:transparent}.shortcut h2{margin:0 0 .55rem .15rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.tile{min-height:4.2rem;border:0;color:#fff;border-radius:.78rem;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.4rem;align-items:center;background:#bc286a;padding:.55rem .4rem;font-size:.84rem}.tile span{color:inherit;font-size:.7rem}.tile i{font-style:normal;display:grid;place-items:center;border-radius:50%;background:#ffffff35;width:1.8rem;height:1.8rem}.tile b{display:block}.tile:nth-child(1){background:linear-gradient(135deg,#d92963,#bc237c)}.tile:nth-child(2){background:linear-gradient(135deg,#b36004,#aa5000)}.tile:nth-child(3){background:linear-gradient(135deg,#8c48cf,#7133bc)}.tile:nth-child(4){background:linear-gradient(135deg,#2965c3,#4446b6)}.tile:nth-child(5){background:linear-gradient(135deg,#d04443,#b64004)}.tile:nth-child(6){background:linear-gradient(135deg,#007c78,#087844)}.location-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.location-note{border-radius:.65rem;background:#fff1f4;padding:.64rem;color:#811d40;font-size:.8rem}.location-row+.btn{font-size:.78rem}
+.battery-clock{padding:0;overflow:hidden;text-align:center}.battery-banner{background:var(--action);color:white;display:grid;justify-items:center;gap:.2rem;padding:1.15rem .7rem}.battery-banner span{font-size:1.45rem}.battery-banner h2{font-size:1.03rem}.battery-banner p{color:#fff6ee}.battery-content{padding:1rem}.battery-content>*+*{margin-top:.7rem}.clock{color:#886768;font-size:3.35rem;font-weight:850}.battery-content .options{justify-content:center;gap:.36rem}.context-chip{border-radius:999px;font-size:.73rem;min-height:2rem;padding:.3rem .54rem}.context-chip[aria-pressed=true]{background:#ce2054;border-color:#ce2054;color:#fff}.battery-content .actions{display:grid}.energy-card .score{color:#159849}.energy-text{text-align:center;font-size:.78rem;color:var(--muted);margin-top:0}.meter{height:.7rem;border-radius:999px;border:0;width:100%;overflow:hidden;display:block;accent-color:#1abb5a}.share-card{background:#fff6f7}.share-card h2{font-size:.78rem;letter-spacing:.035em;text-transform:uppercase;color:var(--muted)}.share-card .checkrow{justify-content:space-between;min-height:2rem;font-size:.83rem}
+.nav[hidden]{display:none}.nav{position:fixed;top:3.2rem;bottom:auto;max-width:28rem;border:1px solid var(--line);border-radius:0 0 1rem 0}.nav .shell{display:grid;grid-template-columns:1fr 1fr;padding:.65rem}.nav a{display:flex;gap:.5rem;justify-content:center;align-items:center;font-size:.85rem}.quick{position:fixed;z-index:3;bottom:max(1.3rem,env(safe-area-inset-bottom));right:max(1rem,calc((100vw - 30rem)/2 + 1rem));display:grid;gap:.55rem;justify-items:center}.quick button{width:3rem;height:3rem;border-radius:50%;border:2px solid white;color:white;background:#d6000e;font-weight:800;font-size:1.25rem;box-shadow:0 3px 12px #53162638}.quick button:last-child{background:#c6350b}.quick span{color:#a70010;font-weight:800;font-size:.64rem;margin-top:-.5rem}.toast{bottom:1rem;z-index:8}.layout .grid.two{grid-template-columns:minmax(0,1fr)}dialog{max-height:calc(100dvh - 2rem);overflow:auto}
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="top"><div class="shell top-row"><a href="#inicio" class="brand" aria-label="Início da BIA"><span class="logo">B</span> BIA</a><a href="./#proj5-title" class="back">Voltar ao portfólio</a></div></header>
+<header class="top"><div class="shell top-row"><button class="top-control" id="open-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="bia-nav">☰</button><span class="top-title" id="top-title">BIA</span><button class="top-control" type="button" data-open="notification-dialog" aria-label="Notificações">♧<span class="alert-count" aria-hidden="true">1</span></button></div></header>
 <div class="demo"><div class="shell"><strong>Modo demonstração</strong> Use dados fictícios. Os registros desta sessão ficam neste navegador.</div></div>
 <main class="shell layout" id="conteudo">
 <section class="view" id="inicio" aria-labelledby="inicio-titulo">
-  <div class="hero"><div><h1 id="inicio-titulo" tabindex="-1">Olá, Alex</h1><p>Como foi seu dia até aqui?</p></div><span class="points" id="points"></span></div>
-  <div class="grid two">
-    <section class="card" aria-labelledby="checkin-titulo">
-      <div class="card-title"><span class="mark" aria-hidden="true">♡</span><div><h2 id="checkin-titulo">Check-in do dia</h2><p class="sub">Registre como você se sente agora.</p></div></div>
-      <div class="field"><h3 id="humor-label">Humor</h3><div class="options" data-options="humor" role="group" aria-labelledby="humor-label"></div></div>
-      <div class="field"><h3 id="ansiedade-label">Ansiedade</h3><div class="options" data-options="ansiedade" role="group" aria-labelledby="ansiedade-label"></div></div>
-      <button class="btn primary wide" id="save-checkin" disabled>Registrar check-in</button>
-    </section>
-    <div class="grid">
-      <section class="card pause" aria-labelledby="pausa-titulo"><div class="card-title"><span class="mark" aria-hidden="true">Ⅱ</span><div><h2 id="pausa-titulo">Cartão de pausa</h2><p class="sub">Escolha o tipo de pausa de que você precisa.</p></div></div><button class="btn" data-open="pause-dialog">Abrir cartão</button></section>
-      <section class="card" aria-labelledby="tarefas-titulo"><h2 id="tarefas-titulo">Tarefas de hoje</h2><div id="daily-tasks"></div></section>
-    </div>
-  </div>
+  <div class="hero"><div class="hello"><span class="avatar" aria-hidden="true">A</span><div><p>Boa noite!</p><h1 id="inicio-titulo" tabindex="-1">Alex <span aria-hidden="true">💕</span></h1></div></div><span class="points" id="points"></span></div>
+  <section class="card checkin" aria-labelledby="checkin-titulo">
+    <div class="card-title"><span class="mark" aria-hidden="true">▤</span><div><h2 id="checkin-titulo">Check-in rápido do dia <span aria-hidden="true">🌸</span></h2><p class="sub">Como você está agora? (30 segundos)</p></div></div>
+    <div class="field"><h3 id="humor-label">Humor</h3><div class="options" data-options="humor" role="group" aria-labelledby="humor-label"></div></div>
+    <div class="field"><h3 id="ansiedade-label">Ansiedade</h3><div class="options" data-options="ansiedade" role="group" aria-labelledby="ansiedade-label"></div></div>
+    <div class="row-actions"><button class="btn primary" id="save-checkin" disabled>Registrar ✨</button><button class="text-btn" data-route="diario">Detalhado ›</button></div>
+  </section>
+  <section class="card essential" aria-labelledby="tarefas-titulo"><h2 id="tarefas-titulo">☆ Tarefas Essenciais de Hoje</h2><div id="daily-tasks"></div><button class="text-btn" data-open="cnv-dialog">Ver guia de CNV</button></section>
+  <section class="card pause" aria-labelledby="pausa-titulo"><div class="card-title"><span class="mark" aria-hidden="true">Ⅱ</span><div><h2 id="pausa-titulo">Cartão de Pausa</h2><p class="sub">Sentiu esgotamento? Registre um pedido de pausa.</p></div></div><button class="btn wide" data-open="pause-dialog">Ativar agora</button></section>
   <section class="stats" aria-label="Resumo do progresso" id="home-stats"></section>
-  <section class="card"><h2>O que você quer fazer agora?</h2><div class="tiles">
-    <button class="tile" data-route="bateria">Bateria social<span>Cronômetro e nível de energia</span></button>
-    <button class="tile" data-route="diario">Diário emocional<span>Check-ins e histórico</span></button>
-    <button class="tile" data-open="crisis-dialog">Registrar crise<span>Escolher contexto e intensidade</span></button>
-    <button class="tile" data-route="exercicios">Exercícios<span>Pausas e atenção ao ambiente</span></button>
-    <button class="tile" data-route="progresso">Meu progresso<span>Metas e conquistas</span></button>
-    <button class="tile" data-route="painel">Painel compartilhado<span>Simular família e AT</span></button>
+  <section class="card shortcut"><h2>O que você quer fazer agora?</h2><div class="tiles">
+    <button class="tile" data-route="bateria"><i aria-hidden="true">▭</i><div><b>Bateria Social</b><span>Iniciar cronômetro</span></div></button>
+    <button class="tile" data-route="atividades"><i aria-hidden="true">◉</i><div><b>Atividades</b><span>Escolher uma atividade</span></div></button>
+    <button class="tile" data-route="exercicios"><i aria-hidden="true">✧</i><div><b>Exercícios</b><span>Grounding e pausa</span></div></button>
+    <button class="tile" data-route="estudos"><i aria-hidden="true">◷</i><div><b>Estudos</b><span>Pomodoro</span></div></button>
+    <button class="tile" data-open="crisis-dialog"><i aria-hidden="true">♨</i><div><b>Registrar Crise</b><span>Registrar evento</span></div></button>
+    <button class="tile" data-route="progresso"><i aria-hidden="true">⌁</i><div><b>Meu Progresso</b><span>Ver metas e conquistas</span></div></button>
   </div></section>
+  <section class="card"><div class="location-row"><div class="card-title"><span class="mark" aria-hidden="true">⌖</span><div><h2>Minha Localização</h2><p class="sub">Compartilhar com a família na demo</p></div></div><input id="location-share" type="checkbox" aria-label="Simular compartilhamento de localização"></div><p class="location-note" id="location-status">Localização fictícia · Parque da Cidade</p><button class="btn wide" id="location-refresh">⟳ Atualizar localização simulada</button></section>
+  <section class="card"><div class="location-row"><h2>◎ Minhas Metas</h2><button class="text-btn" data-route="progresso">Ver todas ›</button></div><div id="home-goals"></div></section>
 </section>
 <section class="view" id="diario" hidden aria-labelledby="diario-titulo">
   <h1 id="diario-titulo" tabindex="-1">Diário emocional</h1>
@@ -45,22 +48,25 @@
 </section>
 <section class="view" id="bateria" hidden aria-labelledby="bateria-titulo">
   <h1 id="bateria-titulo" tabindex="-1">Bateria social</h1>
-  <div class="grid two">
-    <section class="card">
-      <h2>Cronômetro de interação</h2><p class="sub">Acompanhe o tempo que você passa em uma atividade.</p>
+  <section class="card battery-clock">
+    <header class="battery-banner"><span aria-hidden="true">▭</span><h2>Cronômetro de Interação</h2><p class="sub">Acompanhe seu tempo de interação</p></header>
+    <div class="battery-content">
       <div class="clock" id="session-clock" role="timer" aria-label="Tempo de interação">00:00</div>
-      <div class="field"><label for="context">Contexto da interação</label><select id="context"><option>Em casa</option><option>Saída com AT</option><option>Local público</option><option>Recebendo visita</option><option>Aula ou estudo</option><option>Outro contexto</option></select></div>
-      <div class="actions"><button class="btn primary" id="session-toggle">Iniciar cronômetro</button><button class="btn" id="session-stop" disabled>Encerrar e registrar</button></div>
-    </section>
-    <section class="card">
-      <h2>Termômetro de energia</h2>
-      <label for="battery-range">Como está sua energia agora?</label>
-      <div class="score"><output id="energy" for="battery-range">7</output><small> / 10</small></div>
-      <input class="range" id="battery-range" type="range" min="0" max="10" value="7">
-      <div class="range-labels"><small>0 · Esgotada</small><small>10 · Plena</small></div>
-      <button class="btn primary wide" id="save-battery">Registrar energia</button>
-    </section>
-  </div>
+      <div class="field"><h3 id="context-label">Contexto da interação:</h3><div class="options" data-options="context" role="group" aria-labelledby="context-label"></div></div>
+      <div class="actions"><button class="btn primary wide" id="session-toggle">▷ Iniciar Cronômetro</button><button class="btn" id="session-stop" hidden disabled>Encerrar e registrar</button></div>
+    </div>
+  </section>
+  <section class="card energy-card">
+    <h2>▭ Termômetro de Bateria</h2>
+    <label class="sub" for="battery-range">Como está sua energia agora? (0–10)</label>
+    <div class="score"><output id="energy" for="battery-range">7</output></div>
+    <p class="energy-text" id="energy-text">Boa 🙂</p>
+    <input class="range" id="battery-range" type="range" min="0" max="10" value="7">
+    <div class="range-labels"><small>0 · Esgotada</small><small>10 · Plena</small></div>
+    <progress id="energy-meter" class="meter" value="7" max="10" aria-label="Nível de energia"></progress>
+    <button class="btn primary wide" id="save-battery">＋ Registrar Agora</button>
+  </section>
+  <section class="card share-card"><h2>◉ Compartilhamento</h2><label class="checkrow">Família pode ver<input type="checkbox" id="battery-share-family" data-sharing="family"></label><label class="checkrow">AT pode ver<input type="checkbox" id="battery-share-at" data-sharing="at"></label><p class="sub">Controle quem pode ver as sessões e leituras de energia no painel.</p></section>
   <section class="card"><h2>Histórico da bateria</h2><div id="battery-records"></div></section>
 </section>
 <section class="view" id="exercicios" hidden aria-labelledby="exercicios-titulo">
@@ -81,10 +87,14 @@
   </div>
   <section class="card"><h2>Dados da demonstração</h2><p class="sub">Você pode voltar aos exemplos iniciais a qualquer momento.</p><button class="btn" data-open="reset-dialog">Restaurar exemplos</button></section>
 </section>
+<section class="view" id="atividades" hidden aria-labelledby="atividades-titulo"><h1 id="atividades-titulo" tabindex="-1">Atividades</h1><section class="card"><h2>Escolha uma atividade</h2><div class="options" data-options="activity" role="group" aria-label="Atividade"></div><button class="btn primary wide" id="save-activity" disabled>Registrar atividade</button></section></section>
+<section class="view" id="estudos" hidden aria-labelledby="estudos-titulo"><h1 id="estudos-titulo" tabindex="-1">Estudos</h1><section class="card"><h2>Pomodoro</h2><p class="sub">Inicie um bloco de foco de 25 minutos.</p><div class="clock" id="study-clock" role="timer" aria-label="Tempo restante de estudo">25:00</div><div class="actions"><button class="btn primary" id="study-toggle">Iniciar estudo</button><button class="btn" id="study-reset">Reiniciar</button></div></section></section>
 </main>
-<nav class="nav" aria-label="Menu principal"><div class="shell">
+<nav class="nav" id="bia-nav" aria-label="Menu principal" hidden><div class="shell">
   <a href="#inicio"><b aria-hidden="true">⌂</b>Início</a><a href="#diario"><b aria-hidden="true">♡</b>Diário</a><a href="#bateria"><b aria-hidden="true">▭</b>Bateria</a><a href="#exercicios"><b aria-hidden="true">◉</b>Exercícios</a><a href="#progresso"><b aria-hidden="true">✧</b>Progresso</a><a href="#painel"><b aria-hidden="true">◎</b>Painel</a>
+  <a href="#atividades">Atividades</a><a href="#estudos">Estudos</a><a href="./#proj5-title">Portfólio</a>
 </div></nav>
+<aside class="quick" aria-label="Ações rápidas"><button type="button" data-open="sos-dialog" aria-label="Abrir SOS simulado">⚠</button><span>SOS</span><button type="button" data-open="crisis-dialog" aria-label="Registrar crise">!</button></aside>
 <dialog id="pause-dialog" aria-labelledby="pause-dialog-title">
   <h2 id="pause-dialog-title">Preciso de uma pausa</h2><p>Escolha a mensagem que vai aparecer no painel simulado, conforme suas permissões.</p>
   <label for="pause-reason">Pedido de pausa</label><select id="pause-reason"><option>Quero um tempo em silêncio</option><option>Quero ir para um lugar tranquilo</option><option>Quero companhia sem conversar</option></select>
@@ -97,25 +107,31 @@
   <div class="dialog-actions"><button class="btn primary" id="save-crisis">Registrar</button><button class="btn" data-close>Cancelar</button></div>
 </dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-dialog-title"><h2 id="reset-dialog-title">Restaurar exemplos?</h2><p>Isso apaga os registros criados nesta sessão de demonstração.</p><div class="dialog-actions"><button class="btn primary" id="reset-demo">Restaurar</button><button class="btn" data-close>Cancelar</button></div></dialog>
+<dialog id="notification-dialog" aria-labelledby="notification-title"><h2 id="notification-title">Notificações</h2><p>Você está usando a BIA com registros fictícios.</p><button class="btn" data-close>Fechar</button></dialog>
+<dialog id="cnv-dialog" aria-labelledby="cnv-title"><h2 id="cnv-title">Guia de CNV</h2><p>Descreva o que aconteceu, como se sentiu, o que precisa e o que gostaria de pedir.</p><button class="btn" data-close>Fechar</button></dialog>
+<dialog id="sos-dialog" aria-labelledby="sos-title"><h2 id="sos-title">SOS · simulação</h2><p>Este botão mostra o fluxo da BIA. Nenhuma mensagem é enviada.</p><button class="btn" data-close>Fechar</button></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
 const storageKey = 'bia-demo-v1';
-const pages = ['inicio','diario','bateria','exercicios','progresso','painel'];
+const pages = ['inicio','diario','bateria','exercicios','progresso','painel','atividades','estudos'];
 const options = {
   humor:['Péssimo','Triste','Mal','Regular','Ok','Bem','Ótimo','Incrível'],
   ansiedade:['Nenhuma','Leve','Moderada','Alta','Intensa'],
-  viewer:['Família','AT']
+  viewer:['Família','AT'],
+  context:['Em casa (família paterna)','Em casa (mãe)','Saída com AT','Shopping / lugar público','Visita de alguém','Aula / estudo','Outro'],
+  activity:['Desenhar','Ouvir música','Ler','Fazer uma pausa']
 };
-const tasks = ['Separei um momento de descanso','Pratiquei comunicação não violenta'];
-const goals = ['Fazer um check-in hoje','Registrar minha energia após uma interação','Fazer uma pausa quando precisar'];
+const tasks = ['Remédio','Pratiquei CNV'];
+const moods = ['😭','😢','😟','😐','🙂','😊','😄','🤩'];
+const goals = ['Usar pausas nos sinais de esgotamento','Registrar o contexto depois de uma crise','Retomar o contato quando me sentir pronta','Fazer um check-in','Registrar minha energia','Acompanhar uma interação','Concluir um exercício','Escolher uma atividade','Fazer um bloco de estudo'];
 const grounding = [
   'Observe três coisas que você consegue ver.',
   'Perceba dois sons ao seu redor.',
   'Perceba uma sensação de contato, como os pés no chão.'
 ];
-const labels = {checkin:'Check-in',crisis:'Registro de crise',energy:'Energia',session:'Interação',pause:'Cartão de pausa',exercise:'Exercício'};
+const labels = {checkin:'Check-in',crisis:'Registro de crise',energy:'Energia',session:'Interação',pause:'Cartão de pausa',exercise:'Exercício',activity:'Atividade',study:'Estudo'};
 const dates = new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'});
 const initial = () => ({
   records:[
@@ -123,7 +139,7 @@ const initial = () => ({
     {type:'energy',text:'7 de 10',time:Date.now()-3_600_000}
   ],
   daily:{date:new Date().toDateString(),values:[false,false]},
-  goals:[false,false,false],
+  goals:Array(goals.length).fill(false),
   share:{family:true,at:false}
 });
 function load(){
@@ -134,11 +150,13 @@ function load(){
   return initial();
 }
 let state=load();
-const selection={humor:null,ansiedade:null,viewer:'Família'};
+const selection={humor:null,ansiedade:null,viewer:'Família',context:options.context[0],activity:null};
 let toastTimer, exerciseStep=-1;
 const interaction={started:null,elapsed:0,context:null};
 const pause={started:null,elapsed:0,complete:false};
 const pauseLength=60_000;
+const study={started:null,elapsed:0,complete:false};
+const studyLength=25*60_000;
 
 function notify(message){
   clearTimeout(toastTimer);
@@ -163,8 +181,14 @@ function textNode(tag,content,cls){
 }
 function renderOptions(group){
   const target=document.querySelector('[data-options="'+group+'"]');
-  target.replaceChildren(...options[group].map(value=>{
-    const button=textNode('button',value,'chip');
+  target.replaceChildren(...options[group].map((value,index)=>{
+    const extra={humor:' mood-chip',ansiedade:' anxiety-chip',context:' context-chip'}[group]??'';
+    const button=textNode('button',value,'chip'+extra);
+    if(group==='humor'){
+      const icon=textNode('span',moods[index]);
+      icon.setAttribute('aria-hidden','true');
+      button.prepend(icon);
+    }
     button.type='button';
     button.setAttribute('aria-pressed',String(selection[group]===value));
     button.addEventListener('click',()=>{
@@ -172,6 +196,7 @@ function renderOptions(group){
       for(const chip of target.children) chip.setAttribute('aria-pressed',String(chip===button));
       $('save-checkin').disabled=!(selection.humor && selection.ansiedade);
       if(group==='viewer') renderShared();
+      if(group==='activity') $('save-activity').disabled=false;
     });
     return button;
   }));
@@ -217,10 +242,14 @@ function renderData(){
   const today=new Date().toDateString();
   if(state.daily.date!==today) state.daily={date:today,values:[false,false]};
   renderChecklist($('daily-tasks'),tasks,state.daily.values);
+  state.goals=goals.map((_,index)=>Boolean(state.goals[index]));
   renderChecklist($('goals'),goals,state.goals);
+  renderChecklist($('home-goals'),goals.slice(0,3),state.goals);
+  $('battery-share-family').checked=state.share.family;
+  $('battery-share-at').checked=state.share.at;
   $('share-family').checked=state.share.family;
   $('share-at').checked=state.share.at;
-  renderRecords($('diary-records'),state.records.filter(r=>['checkin','crisis'].includes(r.type)),'Nenhum registro no diário.');
+  renderRecords($('diary-records'),state.records.filter(r=>['checkin','crisis','activity','study'].includes(r.type)),'Nenhum registro no diário.');
   renderRecords($('battery-records'),state.records.filter(r=>['energy','session'].includes(r.type)),'Nenhum registro de energia ou interação.');
   renderShared();
   const achievementRules=[
@@ -243,6 +272,9 @@ function renderData(){
 function route(moveFocus){
   const hash=location.hash.slice(1);
   const page=pages.includes(hash)?hash:'inicio';
+  $('top-title').textContent=page==='inicio'?'BIA':$(page+'-titulo').textContent;
+  $('bia-nav').hidden=true;
+  $('open-menu').setAttribute('aria-expanded','false');
   for(const id of pages) $(id).hidden=(id!==page);
   for(const link of document.querySelectorAll('.nav a')){
     if(link.hash==='#'+page) link.setAttribute('aria-current','page');
@@ -264,9 +296,17 @@ function toggle(timer){
 }
 function refreshClocks(){
   $('session-clock').textContent=formatTime(elapsed(interaction));
-  $('session-toggle').textContent=interaction.started!==null?'Pausar cronômetro':interaction.context?'Retomar cronômetro':'Iniciar cronômetro';
+  $('session-toggle').textContent=interaction.started!==null?'Pausar Cronômetro':interaction.context?'Retomar Cronômetro':'▷ Iniciar Cronômetro';
   $('session-stop').disabled=!interaction.context;
-  $('context').disabled=Boolean(interaction.context);
+  $('session-stop').hidden=!interaction.context;
+  for(const chip of document.querySelector('[data-options="context"]').children) chip.disabled=Boolean(interaction.context);
+  const studyRemaining=Math.max(0,studyLength-elapsed(study));
+  $('study-clock').textContent=formatTime(Math.ceil(studyRemaining/1000)*1000);
+  $('study-toggle').textContent=study.started!==null?'Pausar estudo':study.complete?'Iniciar novo bloco':study.elapsed?'Retomar estudo':'Iniciar estudo';
+  if(studyRemaining===0&&!study.complete){
+    Object.assign(study,{started:null,elapsed:studyLength,complete:true});
+    addRecord('study','Bloco de 25 minutos','Bloco de estudo concluído.');
+  }
   const remaining=Math.max(0,pauseLength-elapsed(pause));
   $('pause-clock').textContent=formatTime(Math.ceil(remaining/1000)*1000);
   $('pause-toggle').textContent=pause.started!==null?'Pausar':pause.complete?'Começar outra pausa':pause.elapsed?'Retomar pausa':'Começar pausa';
@@ -297,10 +337,16 @@ $('save-checkin').addEventListener('click',()=>{
   addRecord('checkin',text,'Check-in registrado.');
   document.querySelector('[data-options="humor"] button').focus();
 });
-$('battery-range').addEventListener('input',()=>{$('energy').value=$('battery-range').value;});
+function renderEnergy(){
+  const level=Number($('battery-range').value);
+  $('energy').value=String(level);
+  $('energy-meter').value=level;
+  $('energy-text').textContent=level>=9?'Plena 😄':level>=6?'Boa 🙂':level>=3?'Baixa 😐':'Esgotada';
+}
+$('battery-range').addEventListener('input',renderEnergy);
 $('save-battery').addEventListener('click',()=>{addRecord('energy',$('battery-range').value+' de 10','Energia registrada.');});
 $('session-toggle').addEventListener('click',()=>{
-  interaction.context??=$('context').value;
+  interaction.context??=selection.context;
   toggle(interaction);refreshClocks();
 });
 $('session-stop').addEventListener('click',()=>{
@@ -330,16 +376,17 @@ $('save-pause').addEventListener('click',()=>{
 $('save-crisis').addEventListener('click',()=>{
   $('crisis-dialog').close();addRecord('crisis',$('crisis-context').value+' · '+$('crisis-level').value,'Registro incluído no diário.');
 });
-for(const [id,key] of [['share-family','family'],['share-at','at']]){
+for(const [id,key] of [['share-family','family'],['share-at','at'],['battery-share-family','family'],['battery-share-at','at']]){
   $(id).addEventListener('change',()=>{state.share[key]=$(id).checked;save();});
 }
 $('reset-demo').addEventListener('click',()=>{
   state=initial();
-  Object.assign(selection,{humor:null,ansiedade:null,viewer:'Família'});
+  Object.assign(selection,{humor:null,ansiedade:null,viewer:'Família',context:options.context[0],activity:null});
   for(const group of Object.keys(options)) renderOptions(group);
   $('save-checkin').disabled=true;
-  $('battery-range').value='7';$('energy').value='7';
-  $('context').selectedIndex=0;
+  $('battery-range').value='7';renderEnergy();
+  $('save-activity').disabled=true;
+  Object.assign(study,{started:null,elapsed:0,complete:false});
   $('pause-reason').selectedIndex=0;
   $('crisis-context').selectedIndex=0;
   $('crisis-level').selectedIndex=0;
@@ -348,7 +395,26 @@ $('reset-demo').addEventListener('click',()=>{
   exerciseStep=-1;renderGrounding();refreshClocks();
   $('reset-dialog').close();save();notify('Exemplos restaurados.');
 });
+$('open-menu').addEventListener('click',()=>{
+  $('bia-nav').hidden=!$('bia-nav').hidden;
+  $('open-menu').setAttribute('aria-expanded',String(!$('bia-nav').hidden));
+});
+$('location-refresh').addEventListener('click',()=>{
+  $('location-status').textContent=$('location-share').checked?'Parque da Cidade · compartilhamento simulado':'Parque da Cidade · visível só neste painel';
+  notify('Localização fictícia atualizada.');
+});
+$('save-activity').addEventListener('click',()=>{
+  addRecord('activity',selection.activity,'Atividade registrada.');
+});
+$('study-toggle').addEventListener('click',()=>{
+  if(study.complete) Object.assign(study,{elapsed:0,complete:false});
+  toggle(study);refreshClocks();
+});
+$('study-reset').addEventListener('click',()=>{
+  Object.assign(study,{started:null,elapsed:0,complete:false});refreshClocks();
+});
 for(const group of Object.keys(options)) renderOptions(group);
+renderEnergy();
 renderGrounding();
 refreshClocks();
 renderData();
