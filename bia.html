@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#271b30">
+<title>BIA | Demonstração interativa</title>
+<style>
+:root{color-scheme:light;--ink:#271b30;--muted:#635468;--canvas:#fbf6f8;--card:#fff;--line:#e7dbe4;--berry:#9d2555;--rose:#fae5ed;--lilac:#f0e7fa;--leaf:#e5f3ec;--gold:#f8efdf}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.5 "Manrope",system-ui,sans-serif}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7853a2;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.15}h1{font-size:clamp(1.9rem,5vw,2.7rem)}h2{font-size:1.45rem}h3{font-size:1rem}small,.sub{color:var(--muted);font-size:.89rem}.shell{max-width:62rem;margin:auto;padding-inline:clamp(.95rem,4vw,2rem)}.top{background:#271b30;color:white}.top-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:.9rem}.brand{display:flex;gap:.7rem;align-items:center;text-decoration:none;font-weight:800;letter-spacing:.08em}.logo{display:grid;place-items:center;border-radius:50%;width:2.2rem;height:2.2rem;background:#eacae0;color:var(--ink);font:700 1.1rem Georgia}.back{font-size:.89rem;color:#f2ddec}.demo{padding:.72rem 0;background:#f4e9f2;color:#583653;font-size:.9rem}.demo strong{margin-right:.4rem}.layout{padding-block:1.1rem 6.4rem}.view{display:grid;gap:1rem}.hero{padding:clamp(1.15rem,4vw,2rem);border-radius:1.25rem;background:#84234f;color:white;display:flex;align-items:center;justify-content:space-between;gap:1rem}.hero p{color:#ffe8f1;margin-top:.42rem}.points{border:1px solid #f2b8cd;border-radius:99px;padding:.3rem .7rem;white-space:nowrap;font-size:.85rem}.card{padding:clamp(1rem,3.5vw,1.4rem);border-radius:1.12rem;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 5px #2b163009}.card>*+*,.field>*+*{margin-top:.72rem}.card-title{display:flex;align-items:center;gap:.62rem}.mark{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.82rem;background:var(--rose);color:#7d1f4a;font-size:1.12rem;font-weight:800}.grid{display:grid;gap:1rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}.stat{text-align:center;padding:.7rem .28rem;background:white;border:1px solid var(--line);border-radius:.8rem}.stat strong{display:block;color:var(--berry);font-size:1.35rem}.stat span{font-size:.78rem;color:var(--muted)}.options,.actions{display:flex;flex-wrap:wrap;gap:.5rem}.chip,.btn{border:1px solid var(--line);border-radius:.7rem;background:white;color:var(--ink);padding:.53rem .8rem;min-height:2.75rem}.chip[aria-pressed=true]{color:#71153f;background:var(--rose);border-color:#bd638c;font-weight:750}.btn{font-weight:700}.primary{background:var(--berry);color:white;border-color:var(--berry)}.btn:disabled{opacity:.52;cursor:default}.wide{width:100%}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tile{min-height:4.2rem;text-align:left;border:1px solid var(--line);border-radius:.8rem;padding:.68rem;background:var(--rose);color:var(--ink);font-weight:750}.tile span{display:block;font-size:.8rem;font-weight:450;color:#524357}.tile:nth-child(2),.tile:nth-child(5){background:var(--lilac)}.tile:nth-child(3){background:var(--gold)}.tile:nth-child(4),.tile:nth-child(6){background:var(--leaf)}.pause{background:var(--lilac);border-color:#e3d5ed}.pause .mark{background:#e0cef2;color:#562c78}.clock{color:var(--berry);font-size:clamp(2.7rem,12vw,4.1rem);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}.score{font-size:2.5rem;color:#245d48;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--berry);min-height:2rem}.range-labels{display:flex;justify-content:space-between;gap:.5rem}.checkrow{display:flex;gap:.58rem;align-items:center;min-height:2.4rem}.checkrow input{inline-size:1.2rem;block-size:1.2rem;flex:none;accent-color:var(--berry)}select{display:block;width:100%;padding:.58rem .68rem;border:1px solid #c9b5c5;border-radius:.65rem;background:white;color:var(--ink)}.records{list-style:none;padding:0;margin-bottom:0;display:grid;gap:.55rem}.records li{border-top:1px solid var(--line);padding:.54rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}.nav{position:fixed;bottom:0;left:0;right:0;z-index:2;background:white;border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom);box-shadow:0 -2px 14px #2b16300b}.nav .shell{display:flex;gap:.15rem;justify-content:space-between;padding-block:.3rem}.nav a{flex:1;min-height:3.2rem;text-align:center;display:grid;place-content:center;text-decoration:none;border-radius:.55rem;color:#615068;font-size:.76rem}.nav a b{font-size:1.1rem;line-height:1.3}.nav a[aria-current=page]{background:var(--rose);color:#781b46;font-weight:750}.toast{position:fixed;left:50%;bottom:calc(4.1rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:#271b30;color:white;border-radius:.65rem;padding:.7rem 1rem;max-width:90%;width:max-content;pointer-events:none}.toast:empty{display:none}dialog{width:min(29rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:1.2rem;padding:1.4rem;background:white;color:var(--ink)}dialog::backdrop{background:#29192ea0}dialog>*+*{margin-top:.85rem}.dialog-actions{display:flex;flex-wrap:wrap;gap:.5rem}.skip{position:absolute;left:.6rem;top:.6rem;transform:translateY(-150%);background:white;color:var(--ink);padding:.5rem;z-index:8}.skip:focus{transform:none}[hidden]{display:none!important}@media(min-width:46rem){.grid.two{grid-template-columns:1fr 1fr;align-items:start}.nav .shell{max-width:43rem}.tiles{grid-template-columns:repeat(3,1fr)}}@media(max-width:24rem){.nav a{font-size:.69rem}.hero{gap:.5rem}.points{padding:.2rem .4rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top"><div class="shell top-row"><a href="#inicio" class="brand" aria-label="Início da BIA"><span class="logo">B</span> BIA</a><a href="./#proj5-title" class="back">Voltar ao portfólio</a></div></header>
+<div class="demo"><div class="shell"><strong>Modo demonstração</strong> Use dados fictícios. Os registros desta sessão ficam neste navegador.</div></div>
+<main class="shell layout" id="conteudo">
+<section class="view" id="inicio" aria-labelledby="inicio-titulo">
+  <div class="hero"><div><h1 id="inicio-titulo" tabindex="-1">Olá, Alex</h1><p>Como foi seu dia até aqui?</p></div><span class="points" id="points"></span></div>
+  <div class="grid two">
+    <section class="card" aria-labelledby="checkin-titulo">
+      <div class="card-title"><span class="mark" aria-hidden="true">♡</span><div><h2 id="checkin-titulo">Check-in do dia</h2><p class="sub">Registre como você se sente agora.</p></div></div>
+      <div class="field"><h3 id="humor-label">Humor</h3><div class="options" data-options="humor" role="group" aria-labelledby="humor-label"></div></div>
+      <div class="field"><h3 id="ansiedade-label">Ansiedade</h3><div class="options" data-options="ansiedade" role="group" aria-labelledby="ansiedade-label"></div></div>
+      <button class="btn primary wide" id="save-checkin" disabled>Registrar check-in</button>
+    </section>
+    <div class="grid">
+      <section class="card pause" aria-labelledby="pausa-titulo"><div class="card-title"><span class="mark" aria-hidden="true">Ⅱ</span><div><h2 id="pausa-titulo">Cartão de pausa</h2><p class="sub">Escolha o tipo de pausa de que você precisa.</p></div></div><button class="btn" data-open="pause-dialog">Abrir cartão</button></section>
+      <section class="card" aria-labelledby="tarefas-titulo"><h2 id="tarefas-titulo">Tarefas de hoje</h2><div id="daily-tasks"></div></section>
+    </div>
+  </div>
+  <section class="stats" aria-label="Resumo do progresso" id="home-stats"></section>
+  <section class="card"><h2>O que você quer fazer agora?</h2><div class="tiles">
+    <button class="tile" data-route="bateria">Bateria social<span>Cronômetro e nível de energia</span></button>
+    <button class="tile" data-route="diario">Diário emocional<span>Check-ins e histórico</span></button>
+    <button class="tile" data-open="crisis-dialog">Registrar crise<span>Escolher contexto e intensidade</span></button>
+    <button class="tile" data-route="exercicios">Exercícios<span>Pausas e atenção ao ambiente</span></button>
+    <button class="tile" data-route="progresso">Meu progresso<span>Metas e conquistas</span></button>
+    <button class="tile" data-route="painel">Painel compartilhado<span>Simular família e AT</span></button>
+  </div></section>
+</section>
+<section class="view" id="diario" hidden aria-labelledby="diario-titulo">
+  <h1 id="diario-titulo" tabindex="-1">Diário emocional</h1>
+  <section class="card"><div class="actions"><button class="btn primary" data-route="inicio">Fazer check-in</button><button class="btn" data-open="crisis-dialog">Registrar crise</button></div><div id="diary-records"></div></section>
+</section>
+<section class="view" id="bateria" hidden aria-labelledby="bateria-titulo">
+  <h1 id="bateria-titulo" tabindex="-1">Bateria social</h1>
+  <div class="grid two">
+    <section class="card">
+      <h2>Cronômetro de interação</h2><p class="sub">Acompanhe o tempo que você passa em uma atividade.</p>
+      <div class="clock" id="session-clock" role="timer" aria-label="Tempo de interação">00:00</div>
+      <div class="field"><label for="context">Contexto da interação</label><select id="context"><option>Em casa</option><option>Saída com AT</option><option>Local público</option><option>Recebendo visita</option><option>Aula ou estudo</option><option>Outro contexto</option></select></div>
+      <div class="actions"><button class="btn primary" id="session-toggle">Iniciar cronômetro</button><button class="btn" id="session-stop" disabled>Encerrar e registrar</button></div>
+    </section>
+    <section class="card">
+      <h2>Termômetro de energia</h2>
+      <label for="battery-range">Como está sua energia agora?</label>
+      <div class="score"><output id="energy" for="battery-range">7</output><small> / 10</small></div>
+      <input class="range" id="battery-range" type="range" min="0" max="10" value="7">
+      <div class="range-labels"><small>0 · Esgotada</small><small>10 · Plena</small></div>
+      <button class="btn primary wide" id="save-battery">Registrar energia</button>
+    </section>
+  </div>
+  <section class="card"><h2>Histórico da bateria</h2><div id="battery-records"></div></section>
+</section>
+<section class="view" id="exercicios" hidden aria-labelledby="exercicios-titulo">
+  <h1 id="exercicios-titulo" tabindex="-1">Exercícios</h1>
+  <section class="card"><h2>Atenção ao ambiente</h2><p id="grounding-step"></p><small id="grounding-progress"></small><div class="actions"><button class="btn primary" id="grounding-next">Começar</button><button class="btn" id="grounding-reset" hidden>Recomeçar</button></div></section>
+  <section class="card"><h2>Pausa guiada</h2><p class="sub">Faça uma pausa de um minuto. Se preferir, use esse tempo em silêncio.</p><div class="clock" id="pause-clock" role="timer" aria-label="Tempo restante da pausa">01:00</div><div class="actions"><button class="btn primary" id="pause-toggle">Começar pausa</button><button class="btn" id="pause-reset" disabled>Reiniciar</button></div></section>
+</section>
+<section class="view" id="progresso" hidden aria-labelledby="progresso-titulo">
+  <h1 id="progresso-titulo" tabindex="-1">Meu progresso</h1>
+  <section class="stats" aria-label="Indicadores de progresso" id="progress-stats"></section>
+  <div class="grid two"><section class="card"><h2>Minhas metas</h2><div id="goals"></div></section><section class="card"><h2>Conquistas</h2><div id="achievements"></div></section></div>
+</section>
+<section class="view" id="painel" hidden aria-labelledby="painel-titulo">
+  <h1 id="painel-titulo" tabindex="-1">Painel compartilhado</h1>
+  <div class="grid two">
+    <section class="card"><h2>Simular compartilhamento</h2><p class="sub">Escolha quem pode ver energia, interações e pedidos de pausa. Diário e registros de crise ficam privados na simulação.</p><label class="checkrow"><input type="checkbox" id="share-family"> Família pode ver</label><label class="checkrow"><input type="checkbox" id="share-at"> AT pode ver</label></section>
+    <section class="card"><h2>Visualizar como</h2><div class="options" data-options="viewer" role="group" aria-label="Perfil simulado"></div><div id="shared-records"></div></section>
+  </div>
+  <section class="card"><h2>Dados da demonstração</h2><p class="sub">Você pode voltar aos exemplos iniciais a qualquer momento.</p><button class="btn" data-open="reset-dialog">Restaurar exemplos</button></section>
+</section>
+</main>
+<nav class="nav" aria-label="Menu principal"><div class="shell">
+  <a href="#inicio"><b aria-hidden="true">⌂</b>Início</a><a href="#diario"><b aria-hidden="true">♡</b>Diário</a><a href="#bateria"><b aria-hidden="true">▭</b>Bateria</a><a href="#exercicios"><b aria-hidden="true">◉</b>Exercícios</a><a href="#progresso"><b aria-hidden="true">✧</b>Progresso</a><a href="#painel"><b aria-hidden="true">◎</b>Painel</a>
+</div></nav>
+<dialog id="pause-dialog" aria-labelledby="pause-dialog-title">
+  <h2 id="pause-dialog-title">Preciso de uma pausa</h2><p>Escolha a mensagem que vai aparecer no painel simulado, conforme suas permissões.</p>
+  <label for="pause-reason">Pedido de pausa</label><select id="pause-reason"><option>Quero um tempo em silêncio</option><option>Quero ir para um lugar tranquilo</option><option>Quero companhia sem conversar</option></select>
+  <div class="dialog-actions"><button class="btn primary" id="save-pause">Registrar pedido</button><button class="btn" data-close>Cancelar</button></div>
+</dialog>
+<dialog id="crisis-dialog" aria-labelledby="crisis-dialog-title">
+  <h2 id="crisis-dialog-title">Registrar crise</h2><p>Escolha opções fictícias para testar o diário.</p>
+  <label for="crisis-context">Contexto</label><select id="crisis-context"><option>Barulho ou estímulo</option><option>Mudança de rotina</option><option>Interação social</option><option>Sem contexto definido</option></select>
+  <label for="crisis-level">Intensidade percebida</label><select id="crisis-level"><option>Leve</option><option>Moderada</option><option>Intensa</option></select>
+  <div class="dialog-actions"><button class="btn primary" id="save-crisis">Registrar</button><button class="btn" data-close>Cancelar</button></div>
+</dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-dialog-title"><h2 id="reset-dialog-title">Restaurar exemplos?</h2><p>Isso apaga os registros criados nesta sessão de demonstração.</p><div class="dialog-actions"><button class="btn primary" id="reset-demo">Restaurar</button><button class="btn" data-close>Cancelar</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const storageKey = 'bia-demo-v1';
+const pages = ['inicio','diario','bateria','exercicios','progresso','painel'];
+const options = {
+  humor:['Péssimo','Triste','Mal','Regular','Ok','Bem','Ótimo','Incrível'],
+  ansiedade:['Nenhuma','Leve','Moderada','Alta','Intensa'],
+  viewer:['Família','AT']
+};
+const tasks = ['Separei um momento de descanso','Pratiquei comunicação não violenta'];
+const goals = ['Fazer um check-in hoje','Registrar minha energia após uma interação','Fazer uma pausa quando precisar'];
+const grounding = [
+  'Observe três coisas que você consegue ver.',
+  'Perceba dois sons ao seu redor.',
+  'Perceba uma sensação de contato, como os pés no chão.'
+];
+const labels = {checkin:'Check-in',crisis:'Registro de crise',energy:'Energia',session:'Interação',pause:'Cartão de pausa',exercise:'Exercício'};
+const dates = new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const initial = () => ({
+  records:[
+    {type:'checkin',text:'Bem · Ansiedade leve',time:Date.now()-86_400_000},
+    {type:'energy',text:'7 de 10',time:Date.now()-3_600_000}
+  ],
+  daily:{date:new Date().toDateString(),values:[false,false]},
+  goals:[false,false,false],
+  share:{family:true,at:false}
+});
+function load(){
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(storageKey));
+    if(saved && Array.isArray(saved.records) && saved.daily && saved.share && Array.isArray(saved.goals)) return saved;
+  }catch {}
+  return initial();
+}
+let state=load();
+const selection={humor:null,ansiedade:null,viewer:'Família'};
+let toastTimer, exerciseStep=-1;
+const interaction={started:null,elapsed:0,context:null};
+const pause={started:null,elapsed:0,complete:false};
+const pauseLength=60_000;
+
+function notify(message){
+  clearTimeout(toastTimer);
+  $('toast').textContent=message;
+  toastTimer=setTimeout(()=>{$('toast').textContent='';},2700);
+}
+function save(){
+  try {sessionStorage.setItem(storageKey,JSON.stringify(state));}catch {}
+  renderData();
+}
+function addRecord(type,text,message){
+  state.records.unshift({type,text,time:Date.now()});
+  state.records=state.records.slice(0,200);
+  save();
+  notify(message);
+}
+function textNode(tag,content,cls){
+  const node=document.createElement(tag);
+  node.textContent=content;
+  if(cls) node.className=cls;
+  return node;
+}
+function renderOptions(group){
+  const target=document.querySelector('[data-options="'+group+'"]');
+  target.replaceChildren(...options[group].map(value=>{
+    const button=textNode('button',value,'chip');
+    button.type='button';
+    button.setAttribute('aria-pressed',String(selection[group]===value));
+    button.addEventListener('click',()=>{
+      selection[group]=value;
+      for(const chip of target.children) chip.setAttribute('aria-pressed',String(chip===button));
+      $('save-checkin').disabled=!(selection.humor && selection.ansiedade);
+      if(group==='viewer') renderShared();
+    });
+    return button;
+  }));
+}
+function renderChecklist(target,entries,values){
+  target.replaceChildren(...entries.map((label,i)=>{
+    const row=document.createElement('label');
+    row.className='checkrow';
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.checked=values[i];
+    input.addEventListener('change',()=>{
+      values[i]=input.checked;
+      save();
+      const replacement=target.children[i].querySelector('input');
+      replacement.focus();
+    });
+    row.append(input,document.createTextNode(label));
+    return row;
+  }));
+}
+function renderRecords(target,records,empty){
+  if(!records.length){target.replaceChildren(textNode('p',empty,'sub'));return;}
+  const list=document.createElement('ul');
+  list.className='records';
+  for(const record of records){
+    const row=document.createElement('li');
+    const details=document.createElement('div');
+    details.append(textNode('strong',labels[record.type]),textNode('p',record.text));
+    const time=textNode('time',dates.format(record.time),'sub');
+    time.dateTime=new Date(record.time).toISOString();
+    row.append(details,time);
+    list.append(row);
+  }
+  target.replaceChildren(list);
+}
+function renderShared(){
+  const allowed=selection.viewer==='Família'?state.share.family:state.share.at;
+  const records=allowed?state.records.filter(r=>['energy','session','pause'].includes(r.type)):[];
+  renderRecords($('shared-records'),records,allowed?'Ainda não há registros compartilhados.':'Este perfil não tem permissão para ver os registros.');
+}
+function renderData(){
+  const today=new Date().toDateString();
+  if(state.daily.date!==today) state.daily={date:today,values:[false,false]};
+  renderChecklist($('daily-tasks'),tasks,state.daily.values);
+  renderChecklist($('goals'),goals,state.goals);
+  $('share-family').checked=state.share.family;
+  $('share-at').checked=state.share.at;
+  renderRecords($('diary-records'),state.records.filter(r=>['checkin','crisis'].includes(r.type)),'Nenhum registro no diário.');
+  renderRecords($('battery-records'),state.records.filter(r=>['energy','session'].includes(r.type)),'Nenhum registro de energia ou interação.');
+  renderShared();
+  const achievementRules=[
+    ['Primeiro check-in','checkin'],['Energia registrada','energy'],['Interação registrada','session'],
+    ['Pedi uma pausa','pause'],['Exercício concluído','exercise']
+  ];
+  const earned=achievementRules.filter(([,type])=>state.records.some(r=>r.type===type));
+  $('achievements').replaceChildren(...earned.map(([label])=>textNode('p',label)),...(earned.length?[]:[textNode('p','As conquistas aparecem conforme você usa a demo.','sub')]));
+  const weeklyCrises=state.records.filter(r=>r.type==='crisis'&&Date.now()-r.time<7*86_400_000).length;
+  const numbers=[[weeklyCrises,'crises em 7 dias'],[state.goals.filter(Boolean).length+'/'+goals.length,'metas concluídas'],[earned.length,'conquistas']];
+  for(const id of ['home-stats','progress-stats']){
+    $(id).replaceChildren(...numbers.map(([count,label])=>{
+      const box=textNode('div','','stat');
+      box.append(textNode('strong',count),textNode('span',label));
+      return box;
+    }));
+  }
+  $('points').textContent=String(state.records.reduce((points,r)=>points+(r.type==='crisis'?0:10),0)+state.daily.values.filter(Boolean).length*5)+' pts';
+}
+function route(moveFocus){
+  const hash=location.hash.slice(1);
+  const page=pages.includes(hash)?hash:'inicio';
+  for(const id of pages) $(id).hidden=(id!==page);
+  for(const link of document.querySelectorAll('.nav a')){
+    if(link.hash==='#'+page) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if(moveFocus && hash!=='conteudo'){
+    $(page+'-titulo').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function elapsed(timer){return timer.elapsed+(timer.started===null?0:Date.now()-timer.started);}
+function formatTime(ms){
+  const seconds=Math.floor(ms/1000);
+  return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+function toggle(timer){
+  if(timer.started===null) timer.started=Date.now();
+  else {timer.elapsed=elapsed(timer);timer.started=null;}
+}
+function refreshClocks(){
+  $('session-clock').textContent=formatTime(elapsed(interaction));
+  $('session-toggle').textContent=interaction.started!==null?'Pausar cronômetro':interaction.context?'Retomar cronômetro':'Iniciar cronômetro';
+  $('session-stop').disabled=!interaction.context;
+  $('context').disabled=Boolean(interaction.context);
+  const remaining=Math.max(0,pauseLength-elapsed(pause));
+  $('pause-clock').textContent=formatTime(Math.ceil(remaining/1000)*1000);
+  $('pause-toggle').textContent=pause.started!==null?'Pausar':pause.complete?'Começar outra pausa':pause.elapsed?'Retomar pausa':'Começar pausa';
+  $('pause-reset').disabled=!pause.complete&&!pause.elapsed&&pause.started===null;
+  if(remaining===0&&!pause.complete){
+    Object.assign(pause,{started:null,elapsed:pauseLength,complete:true});
+    addRecord('exercise','Pausa guiada','Pausa concluída.');
+    refreshClocks();
+  }
+}
+function renderGrounding(){
+  const done=exerciseStep===grounding.length;
+  $('grounding-step').textContent=done?'Você concluiu o exercício.':grounding[exerciseStep]??'Observe o que está ao seu redor, um passo por vez.';
+  $('grounding-progress').textContent=exerciseStep>=0&&!done?'Passo '+(exerciseStep+1)+' de '+grounding.length:'';
+  $('grounding-next').hidden=done;
+  $('grounding-next').textContent=exerciseStep<0?'Começar':exerciseStep===grounding.length-1?'Concluir':'Próximo passo';
+  $('grounding-reset').hidden=exerciseStep<0;
+}
+document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>{location.hash=button.dataset.route;}));
+document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{$(button.dataset.open).showModal();}));
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>{button.closest('dialog').close();}));
+$('save-checkin').addEventListener('click',()=>{
+  const text=selection.humor+' · Ansiedade '+selection.ansiedade.toLowerCase();
+  Object.assign(selection,{humor:null,ansiedade:null});
+  renderOptions('humor');
+  renderOptions('ansiedade');
+  $('save-checkin').disabled=true;
+  addRecord('checkin',text,'Check-in registrado.');
+  document.querySelector('[data-options="humor"] button').focus();
+});
+$('battery-range').addEventListener('input',()=>{$('energy').value=$('battery-range').value;});
+$('save-battery').addEventListener('click',()=>{addRecord('energy',$('battery-range').value+' de 10','Energia registrada.');});
+$('session-toggle').addEventListener('click',()=>{
+  interaction.context??=$('context').value;
+  toggle(interaction);refreshClocks();
+});
+$('session-stop').addEventListener('click',()=>{
+  const detail=interaction.context+' · '+formatTime(elapsed(interaction));
+  Object.assign(interaction,{started:null,elapsed:0,context:null});
+  refreshClocks();addRecord('session',detail,'Interação registrada.');
+  $('session-toggle').focus();
+});
+$('pause-toggle').addEventListener('click',()=>{
+  if(pause.complete) Object.assign(pause,{elapsed:0,complete:false});
+  toggle(pause);refreshClocks();
+});
+$('pause-reset').addEventListener('click',()=>{
+  Object.assign(pause,{started:null,elapsed:0,complete:false});refreshClocks();$('pause-toggle').focus();
+});
+$('grounding-next').addEventListener('click',()=>{
+  exerciseStep++;renderGrounding();
+  if(exerciseStep===grounding.length){
+    addRecord('exercise','Atenção ao ambiente','Exercício concluído.');
+    $('grounding-reset').focus();
+  }
+});
+$('grounding-reset').addEventListener('click',()=>{exerciseStep=-1;renderGrounding();$('grounding-next').focus();});
+$('save-pause').addEventListener('click',()=>{
+  $('pause-dialog').close();addRecord('pause',$('pause-reason').value,'Pedido registrado no painel simulado.');
+});
+$('save-crisis').addEventListener('click',()=>{
+  $('crisis-dialog').close();addRecord('crisis',$('crisis-context').value+' · '+$('crisis-level').value,'Registro incluído no diário.');
+});
+for(const [id,key] of [['share-family','family'],['share-at','at']]){
+  $(id).addEventListener('change',()=>{state.share[key]=$(id).checked;save();});
+}
+$('reset-demo').addEventListener('click',()=>{
+  state=initial();
+  Object.assign(selection,{humor:null,ansiedade:null,viewer:'Família'});
+  for(const group of Object.keys(options)) renderOptions(group);
+  $('save-checkin').disabled=true;
+  $('battery-range').value='7';$('energy').value='7';
+  $('context').selectedIndex=0;
+  $('pause-reason').selectedIndex=0;
+  $('crisis-context').selectedIndex=0;
+  $('crisis-level').selectedIndex=0;
+  Object.assign(interaction,{started:null,elapsed:0,context:null});
+  Object.assign(pause,{started:null,elapsed:0,complete:false});
+  exerciseStep=-1;renderGrounding();refreshClocks();
+  $('reset-dialog').close();save();notify('Exemplos restaurados.');
+});
+for(const group of Object.keys(options)) renderOptions(group);
+renderGrounding();
+refreshClocks();
+renderData();
+route(false);
+window.addEventListener('hashchange',()=>route(true));
+setInterval(refreshClocks,250);
+</script>
+</body>
+</html>
